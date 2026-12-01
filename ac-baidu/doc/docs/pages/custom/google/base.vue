@@ -8,6 +8,12 @@
           <el-switch inline-prompt size="large" v-model="state.useBaiduLogo" active-text="开启" inactive-text="关闭"/>
         </el-tooltip>
       </el-form-item>
+
+      <el-form-item for="nothing" label="独有2-谷歌-移除AI概览" label-position="left">
+        <el-tooltip class="box-item" effect="dark" :hide-after=20 content="默认保留谷歌的AI概览；开启后会隐藏AI概览模块（双列/多列模式下可避免摘要挤压布局）" placement="right">
+          <el-switch inline-prompt size="large" v-model="state.doRemoveAIGen" active-text="开启" inactive-text="关闭"/>
+        </el-tooltip>
+      </el-form-item>
       
       <el-divider />
       <el-form-item for="nothing" label="谷歌护眼模式" label-position="left">
@@ -61,6 +67,7 @@ const base = reactive({
 
 const defaultOptions = {
   useBaiduLogo: false, // 默认不使用百度logo
+  doRemoveAIGen: false, // 是否移除谷歌-AI概览（默认保留）
 
   adsStyleEnable: true, // 是否开启默认效果优化
   adsStyleMode: '1', // 0-不带css；1-单列靠左；2-单列居中；3-双列居中

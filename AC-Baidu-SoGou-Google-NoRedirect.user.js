@@ -11,7 +11,7 @@
 // @license    GPL-3.0-only
 // @create     2015-11-25
 // @run-at     document-start
-// @version    27.27
+// @version    27.28
 // @connect    baidu.com
 // @connect    google.com
 // @connect    google.com.hk
@@ -51,6 +51,7 @@
 // @copyright  2015-2026, AC
 // @lastmodified  2026-11-26
 // @feedback-url  https://github.com/langren1353/GM_script
+// @note    2026.12-01-V27.28 修复谷歌的ai结果的显示问题
 // @note    2026.11-26-V27.27 修复百度、谷歌、bing的双列展示问题
 // @note    2026.10-26-V27.26 增强 AI 概览动态插入/类名变化后的隐藏；
 // @note    2026.10-26-V27.25 参考百度宽度并兼容 Google 三列/四列；
@@ -112,33 +113,33 @@
 // @note    2015.12.01-V5.0 加入搜狗的支持，但是支持不是很好
 // @note    2015.11.25-V2.0 优化，已经是真实地址的不再尝试获取
 // @note    2015.11.25-V1.0 完成去掉百度重定向的功能
-// @resource  baiduCommonStyle   https://ibaidu.tujidu.com/newcss/baiduCommonStyle.less?t=27.27
-// @resource  baiduOnePageStyle  https://ibaidu.tujidu.com/newcss/baiduOnePageStyle.less?t=27.27
-// @resource  baiduOneCenterStyle https://ibaidu.tujidu.com/newcss/baiduOneCenterStyle.less?t=27.27
-// @resource  baiduTwoPageStyle  https://ibaidu.tujidu.com/newcss/baiduTwoPageStyle.less?t=27.27
-// @resource  googleCommonStyle  https://ibaidu.tujidu.com/newcss/googleCommonStyle.less?t=27.27
-// @resource  googleOnePageStyle https://ibaidu.tujidu.com/newcss/googleOnePageStyle.less?t=27.27
-// @resource  googleOneCenterStyle https://ibaidu.tujidu.com/newcss/googleOneCenterStyle.less?t=27.27
-// @resource  googleTwoPageStyle https://ibaidu.tujidu.com/newcss/googleTwoPageStyle.less?t=27.27
-// @resource  bingCommonStyle    https://ibaidu.tujidu.com/newcss/bingCommonStyle.less?t=27.27
-// @resource  bingOnePageStyle   https://ibaidu.tujidu.com/newcss/bingOnePageStyle.less?t=27.27
-// @resource  bingOneCenterStyle https://ibaidu.tujidu.com/newcss/bingOneCenterStyle.less?t=27.27
-// @resource  bingTwoPageStyle   https://ibaidu.tujidu.com/newcss/bingTwoPageStyle.less?t=27.27
-// @resource  duckCommonStyle    https://ibaidu.tujidu.com/newcss/duckCommonStyle.less?t=27.27
-// @resource  duckOnePageStyle   https://ibaidu.tujidu.com/newcss/duckOnePageStyle.less?t=27.27
-// @resource  duckOneCenterStyle https://ibaidu.tujidu.com/newcss/duckOneCenterStyle.less?t=27.27
-// @resource  duckTwoPageStyle   https://ibaidu.tujidu.com/newcss/duckTwoPageStyle.less?t=27.27
-// @resource  dogeCommonStyle    https://ibaidu.tujidu.com/newcss/dogeCommonStyle.less?t=27.27
-// @resource  dogeOnePageStyle   https://ibaidu.tujidu.com/newcss/dogeOnePageStyle.less?t=27.27
-// @resource  dogeTwoPageStyle   https://ibaidu.tujidu.com/newcss/dogeTwoPageStyle.less?t=27.27
-// @resource  haosouCommonStyle    https://ibaidu.tujidu.com/newcss/haosouCommonStyle.less?t=27.27
-// @resource  haosouOnePageStyle   https://ibaidu.tujidu.com/newcss/haosouOnePageStyle.less?t=27.27
-// @resource  haosouOneCenterStyle https://ibaidu.tujidu.com/newcss/haosouOneCenterStyle.less?t=27.27
-// @resource  haosouTwoPageStyle   https://ibaidu.tujidu.com/newcss/haosouTwoPageStyle.less?t=27.27
-// @resource  HuYanStyle         https://ibaidu.tujidu.com/newcss/HuYanStyle.less?t=27.27
-// @resource  BgAutoFit          https://ibaidu.tujidu.com/newcss/BgAutoFit.less?t=27.27
-// @resource  HuaHua-ACDrakMode  https://ibaidu.tujidu.com/newcss/HuaHua-ACDrakMode.less?t=27.27
-// @resource  baiduLiteStyle     https://ibaidu.tujidu.com/newcss/baiduLiteStyle.less?t=27.27
+// @resource  baiduCommonStyle   https://ibaidu.tujidu.com/newcss/baiduCommonStyle.less?t=27.28
+// @resource  baiduOnePageStyle  https://ibaidu.tujidu.com/newcss/baiduOnePageStyle.less?t=27.28
+// @resource  baiduOneCenterStyle https://ibaidu.tujidu.com/newcss/baiduOneCenterStyle.less?t=27.28
+// @resource  baiduTwoPageStyle  https://ibaidu.tujidu.com/newcss/baiduTwoPageStyle.less?t=27.28
+// @resource  googleCommonStyle  https://ibaidu.tujidu.com/newcss/googleCommonStyle.less?t=27.28
+// @resource  googleOnePageStyle https://ibaidu.tujidu.com/newcss/googleOnePageStyle.less?t=27.28
+// @resource  googleOneCenterStyle https://ibaidu.tujidu.com/newcss/googleOneCenterStyle.less?t=27.28
+// @resource  googleTwoPageStyle https://ibaidu.tujidu.com/newcss/googleTwoPageStyle.less?t=27.28
+// @resource  bingCommonStyle    https://ibaidu.tujidu.com/newcss/bingCommonStyle.less?t=27.28
+// @resource  bingOnePageStyle   https://ibaidu.tujidu.com/newcss/bingOnePageStyle.less?t=27.28
+// @resource  bingOneCenterStyle https://ibaidu.tujidu.com/newcss/bingOneCenterStyle.less?t=27.28
+// @resource  bingTwoPageStyle   https://ibaidu.tujidu.com/newcss/bingTwoPageStyle.less?t=27.28
+// @resource  duckCommonStyle    https://ibaidu.tujidu.com/newcss/duckCommonStyle.less?t=27.28
+// @resource  duckOnePageStyle   https://ibaidu.tujidu.com/newcss/duckOnePageStyle.less?t=27.28
+// @resource  duckOneCenterStyle https://ibaidu.tujidu.com/newcss/duckOneCenterStyle.less?t=27.28
+// @resource  duckTwoPageStyle   https://ibaidu.tujidu.com/newcss/duckTwoPageStyle.less?t=27.28
+// @resource  dogeCommonStyle    https://ibaidu.tujidu.com/newcss/dogeCommonStyle.less?t=27.28
+// @resource  dogeOnePageStyle   https://ibaidu.tujidu.com/newcss/dogeOnePageStyle.less?t=27.28
+// @resource  dogeTwoPageStyle   https://ibaidu.tujidu.com/newcss/dogeTwoPageStyle.less?t=27.28
+// @resource  haosouCommonStyle    https://ibaidu.tujidu.com/newcss/haosouCommonStyle.less?t=27.28
+// @resource  haosouOnePageStyle   https://ibaidu.tujidu.com/newcss/haosouOnePageStyle.less?t=27.28
+// @resource  haosouOneCenterStyle https://ibaidu.tujidu.com/newcss/haosouOneCenterStyle.less?t=27.28
+// @resource  haosouTwoPageStyle   https://ibaidu.tujidu.com/newcss/haosouTwoPageStyle.less?t=27.28
+// @resource  HuYanStyle         https://ibaidu.tujidu.com/newcss/HuYanStyle.less?t=27.28
+// @resource  BgAutoFit          https://ibaidu.tujidu.com/newcss/BgAutoFit.less?t=27.28
+// @resource  HuaHua-ACDrakMode  https://ibaidu.tujidu.com/newcss/HuaHua-ACDrakMode.less?t=27.28
+// @resource  baiduLiteStyle     https://ibaidu.tujidu.com/newcss/baiduLiteStyle.less?t=27.28
 // @require   https://registry.npmmirror.com/less_browser_fix/4.2.2/files/dist/less.min.js
 // @require   https://registry.npmmirror.com/vue/3.5.26/files/dist/vue.runtime.global.prod.js
 // @noframes
@@ -971,6 +972,7 @@
         },
         google: {
           useBaiduLogo: false, // 默认不使用百度logo
+          doRemoveAIGen: false, // 是否移除谷歌-AI概览（默认保留，issue #848 的开关）
           ...new BaseConfig()
         },
         bing: {
@@ -2899,6 +2901,37 @@
 
   await (async function () {
     /***Google双列修复***/
+    // 布局接管标记：只记录脚本自己写入的内联属性。
+    // 用户切回单列/原始模式或关掉「显示模式优化」时按标记精确回收，
+    // 否则 150ms 轮询写下的内联宽度会把谷歌原生排版永久锁死（issue #847）。
+    const GOOGLE_LAYOUT_MARK = 'ac-google-layout'
+    const setGoogleLayoutProp = (node, name, value) => {
+      node.style.setProperty(name, value, 'important')
+      const applied = node.getAttribute(GOOGLE_LAYOUT_MARK)
+      const list = applied ? applied.split(',') : []
+      if (!list.includes(name)) list.push(name)
+      node.setAttribute(GOOGLE_LAYOUT_MARK, list.join(','))
+    }
+    const clearGoogleLayout = () => {
+      document.querySelectorAll('[' + GOOGLE_LAYOUT_MARK + ']').forEach(node => {
+        const props = (node.getAttribute(GOOGLE_LAYOUT_MARK) || '').split(',')
+        props.filter(Boolean).forEach(name => node.style.removeProperty(name))
+        node.removeAttribute(GOOGLE_LAYOUT_MARK)
+      })
+    }
+    // AI 概览的隐藏同样打标记，关掉开关后能把 display 还原（issue #848）
+    const GOOGLE_AI_HIDDEN_MARK = 'ac-google-ai-hidden'
+    const hideGoogleAIModule = (module) => {
+      module.style.setProperty('display', 'none', 'important')
+      module.setAttribute(GOOGLE_AI_HIDDEN_MARK, '1')
+    }
+    const restoreGoogleAIModule = () => {
+      document.querySelectorAll('[' + GOOGLE_AI_HIDDEN_MARK + ']').forEach(node => {
+        node.style.removeProperty('display')
+        node.removeAttribute(GOOGLE_AI_HIDDEN_MARK)
+      })
+    }
+
     CONST.addIntervalTrigger('google', 'now', (counter) => {
       function findAndMarkP2Line() {
 
@@ -3006,56 +3039,81 @@
       const googleRcnt = document.querySelector('#rcnt')
       const googleCenterCol = document.querySelector('#center_col')
 
-      // 第一层：优先使用已确认过的结构选择器。
-      const googleAI = document.querySelector(
-        '.j2luwe.pWvJNd, #m-x-content, [data-attrid="AIOverview"]'
-      )
-      if (googleAI) {
-        const aiModule = googleAI.closest('.SLPe5b.M8OgIe, .FkX2oe') || googleAI
-        aiModule.style.setProperty('display', 'none', 'important')
+      // 显示模式优化关闭，或模式为 0/1/2（原始/单列）时，绝不接管谷歌原生布局（issue #847）
+      const adsMode = Number(CONST.curConfig.adsStyleMode)
+      const googleMultiLayout = !!CONST.curConfig.adsStyleEnable && adsMode >= 3
+      if (!googleMultiLayout) {
+        // 运行中切换模式或关掉显示优化时，回收脚本写过的内联宽度，交还谷歌原生排版
+        clearGoogleLayout()
       }
 
-      // 第二层：Google 更换 class 后，用标题文本识别 AI 概览，并只隐藏 #rcnt 下的独立模块。
-      // 限定在 #rcnt 内，且禁止把 #center_col / #rso 等搜索结果主容器误隐藏。
-      if (googleRcnt) {
-        const headings = googleRcnt.querySelectorAll('h1, h2, [role="heading"], span')
-        for (const heading of headings) {
-          const label = (heading.innerText || heading.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase()
-          if (!/(ai overview|ai 概览|ai 摘要|人工智能概览)/i.test(label)) continue
+      // AI 概览：默认保留，只有用户在谷歌设置里显式打开「移除AI概览」时才隐藏（issue #848）
+      if (CONST.curConfig.doRemoveAIGen) {
+        // 第一层：优先使用已确认过的结构选择器。
+        const googleAI = document.querySelector(
+          '.j2luwe.pWvJNd, #m-x-content, [data-attrid="AIOverview"]'
+        )
+        if (googleAI) {
+          const aiModule = googleAI.closest('.SLPe5b.M8OgIe, .FkX2oe') || googleAI
+          hideGoogleAIModule(aiModule)
+        }
 
-          let module = heading
-          while (module.parentElement && module.parentElement !== googleRcnt) {
-            module = module.parentElement
-          }
-          if (module !== googleRcnt && module !== googleCenterCol &&
-              module.id !== 'center_col' && module.id !== 'rso' &&
-              !(googleCenterCol && module.contains(googleCenterCol))) {
-            module.style.setProperty('display', 'none', 'important')
+        // 第二层：Google 更换 class 后，用标题文本识别 AI 概览，并只隐藏 #rcnt 下的独立模块。
+        // 限定在 #rcnt 内，且禁止把 #center_col / #rso 等搜索结果主容器误隐藏。
+        if (googleRcnt) {
+          const headings = googleRcnt.querySelectorAll('h1, h2, [role="heading"], span')
+          for (const heading of headings) {
+            const label = (heading.innerText || heading.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase()
+            if (!/(ai overview|ai 概览|ai 摘要|人工智能概览)/i.test(label)) continue
+
+            let module = heading
+            while (module.parentElement && module.parentElement !== googleRcnt) {
+              module = module.parentElement
+            }
+            if (module !== googleRcnt && module !== googleCenterCol &&
+                module.id !== 'center_col' && module.id !== 'rso' &&
+                !(googleCenterCol && module.contains(googleCenterCol))) {
+              hideGoogleAIModule(module)
+            }
           }
         }
+      } else {
+        // 关掉开关后把脚本先前写下的 display:none 还原，AI 概览随谷歌重渲染恢复
+        restoreGoogleAIModule()
       }
 
-      if (googleRcnt && googleCenterCol) {
+      if (googleMultiLayout && googleRcnt && googleCenterCol) {
         // 参考百度主内容区宽度；窄屏下自动收缩。
-        googleRcnt.style.setProperty('width', 'min(1544px, calc(100vw - 336px))', 'important')
-        googleRcnt.style.setProperty('max-width', 'calc(100vw - 32px)', 'important')
-        googleRcnt.style.setProperty('grid-template-columns', 'minmax(0, 1fr)', 'important')
-        googleRcnt.style.setProperty('margin-inline', 'auto', 'important')
-        googleCenterCol.style.setProperty('grid-column', '1 / -1', 'important')
-        googleCenterCol.style.setProperty('width', '100%', 'important')
-        googleCenterCol.style.setProperty('max-width', '1544px', 'important')
-        googleCenterCol.style.setProperty('min-width', '0', 'important')
-        googleCenterCol.style.setProperty('justify-self', 'stretch', 'important')
+        setGoogleLayoutProp(googleRcnt, 'width', 'min(1544px, calc(100vw - 336px))')
+        setGoogleLayoutProp(googleRcnt, 'max-width', 'calc(100vw - 32px)')
+        setGoogleLayoutProp(googleRcnt, 'grid-template-columns', 'minmax(0, 1fr)')
+        setGoogleLayoutProp(googleRcnt, 'margin-inline', 'auto')
+        setGoogleLayoutProp(googleCenterCol, 'grid-column', '1 / -1')
+        setGoogleLayoutProp(googleCenterCol, 'width', '100%')
+        setGoogleLayoutProp(googleCenterCol, 'max-width', '1544px')
+        setGoogleLayoutProp(googleCenterCol, 'min-width', '0')
+        setGoogleLayoutProp(googleCenterCol, 'justify-self', 'stretch')
 
         const googleRso = googleCenterCol.querySelector('#rso')
         if (googleRso) {
-          const mode = Number(CONST.curConfig.adsStyleMode || 3)
-          const columns = mode >= 5 ? 4 : mode >= 4 ? 3 : 2
-          googleRso.style.setProperty('width', '100%', 'important')
-          googleRso.style.setProperty('max-width', '100%', 'important')
-          googleRso.style.setProperty('grid-template-columns', 'repeat(' + columns + ', minmax(0, 1fr))', 'important')
-          googleRso.style.setProperty('column-gap', '24px', 'important')
-          googleRso.style.setProperty('box-sizing', 'border-box', 'important')
+          const columns = adsMode >= 5 ? 4 : adsMode >= 4 ? 3 : 2
+          setGoogleLayoutProp(googleRso, 'width', '100%')
+          setGoogleLayoutProp(googleRso, 'max-width', '100%')
+          setGoogleLayoutProp(googleRso, 'grid-template-columns', 'repeat(' + columns + ', minmax(0, 1fr))')
+          setGoogleLayoutProp(googleRso, 'column-gap', '24px')
+          setGoogleLayoutProp(googleRso, 'box-sizing', 'border-box')
+        }
+
+        // 保留 AI 概览时让它跨整行，避免多列网格把整块摘要切进单个格子
+        if (!CONST.curConfig.doRemoveAIGen) {
+          const googleAIForSpan = document.querySelector(
+            '.j2luwe.pWvJNd, #m-x-content, [data-attrid="AIOverview"]'
+          )
+          if (googleAIForSpan) {
+            const aiModuleForSpan = googleAIForSpan.closest('.SLPe5b.M8OgIe, .FkX2oe') || googleAIForSpan
+            setGoogleLayoutProp(aiModuleForSpan, 'grid-column', '1 / -1')
+            setGoogleLayoutProp(aiModuleForSpan, 'column-span', 'all')
+          }
         }
       }
 
